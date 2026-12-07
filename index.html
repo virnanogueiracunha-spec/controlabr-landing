@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ControlaBR — A planilha que te avisa antes de estourar o orçamento | R$47</title>
+<meta name="description" content="A planilha que monitora seus gastos e te avisa por e-mail antes de estourar o orçamento. R$47, pagamento único, acesso imediato. Garantia de 7 dias."/>
+<meta property="og:title" content="ControlaBR — A planilha que te avisa antes de estourar o orçamento"/>
+<meta property="og:description" content="Alertas por e-mail em 80% e 100% do orçamento, relatório PDF mensal e painel completo no Google Sheets. R$47, pague uma vez."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://prismatic-cuchufli-e1b3e3.netlify.app"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://prismatic-cuchufli-e1b3e3.netlify.app"/>
+
+<!-- META PIXEL: quando tiver o ID, descomente e substitua SEU_PIXEL_ID
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'SEU_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=SEU_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+-->
+
+<script src="assets/tailwind.js"></script>
+<script src="assets/iconify-icon.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  /* Cor da marca: troque só aqui */
+  :root { --brand: #ccf32f; --brand-dark: #bce325; --brand-text: #4d7c0f; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  html { scroll-behavior: smooth; }
+  iconify-icon { display: inline-block; vertical-align: middle; }
+  details summary::-webkit-details-marker { display: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+  .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; } .rise-2 { animation-delay: .12s } .rise-3 { animation-delay: .24s }
+  @keyframes notif { 0% { opacity: 0; transform: translateY(-14px) } 100% { opacity: 1; transform: none } }
+  .notif { animation: notif .7s cubic-bezier(.2,.7,.2,1) 1s both; }
+  .pane { display: none; } .pane.on { display: block; animation: rise .45s ease both; }
+  .tabbtn.on { background: #000; color: #fff; border-color: #000; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body class="bg-white text-neutral-900 antialiased selection:bg-[var(--brand)] selection:text-black">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 w-full bg-white/85 backdrop-blur-md border-b border-neutral-100">
+  <div class="max-w-7xl mx-auto px-5 md:px-6 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span class="w-9 h-9 rounded-full bg-[var(--brand)] flex items-center justify-center"><iconify-icon class="text-black text-lg" icon="lucide:wallet"></iconify-icon></span>
+      <span class="text-lg font-semibold tracking-tight">ControlaBR</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-base font-medium text-neutral-500">
+      <a class="hover:text-black transition-colors" href="#como-funciona">Como funciona</a>
+      <a class="hover:text-black transition-colors" href="#por-dentro">Por dentro</a>
+      <a class="hover:text-black transition-colors" href="#preco">Preço</a>
+      <a class="hover:text-black transition-colors" href="#duvidas">Dúvidas</a>
+    </div>
+    <a class="bg-black text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-neutral-800 transition-colors flex items-center gap-2" href="https://pay.hotmart.com/K106020054R?src=lp_nav">
+      Comprar · R$47 <iconify-icon class="text-base" icon="lucide:arrow-right"></iconify-icon>
+    </a>
+  </div>
+</nav>
+
+<main class="w-full overflow-hidden">
+
+<!-- HERO -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 mt-4">
+  <div class="relative bg-[var(--brand)] rounded-[2.5rem] p-7 md:p-16 overflow-hidden min-h-[640px] md:min-h-[720px] flex flex-col md:block">
+    <div class="relative z-10 max-w-xl mt-4 md:mt-12">
+      <span class="rise inline-flex items-center gap-2 bg-black/90 text-white text-sm font-medium px-4 py-2 rounded-full mb-7">
+        💚 Controle financeiro fácil
+      </span>
+      <h1 class="rise rise-2 text-[2.4rem] md:text-6xl font-semibold tracking-tight leading-[1.1] mb-6">
+        Saiba quanto você ainda pode <span class="underline decoration-black decoration-[6px] underline-offset-[10px]">gastar no mês.</span>
+      </h1>
+      <p class="rise rise-3 text-xl md:text-2xl text-neutral-800 mb-10 max-w-md leading-relaxed">
+        Você anota seus gastos e ela faz as contas, monta os gráficos e te avisa antes de estourar o orçamento. Pagamento único de R$47.
+      </p>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        <a class="bg-black text-white text-lg font-medium px-8 py-4 rounded-full hover:bg-neutral-800 transition-transform hover:scale-105 flex items-center gap-2" href="https://pay.hotmart.com/K106020054R?src=lp_hero">
+          Quero por R$47 <iconify-icon class="text-xl" icon="lucide:arrow-right"></iconify-icon>
+        </a>
+        <a class="text-base font-medium flex items-center gap-2 group hover:text-neutral-700" href="#por-dentro">
+          <span class="w-8 h-8 rounded-full border-2 border-black flex items-center justify-center"><iconify-icon class="text-sm" icon="lucide:eye"></iconify-icon></span>
+          Ver por dentro
+        </a>
+      </div>
+      <p class="mt-6 text-base text-neutral-800">R$47 no Pix, cartão ou boleto · Garantia de 7 dias</p>
+      
+    </div>
+
+    <!-- Celulares -->
+    <div class="relative md:absolute md:top-16 md:-right-6 lg:right-12 mt-12 md:mt-0 flex justify-center md:block scale-[.92] md:scale-100 origin-top">
+      <!-- Celular de trás: a planilha -->
+      <div class="absolute top-0 -left-36 w-[280px] h-[580px] bg-white rounded-[3rem] border-[8px] border-white shadow-2xl rotate-[-6deg] overflow-hidden hidden lg:block z-0">
+        <div class="px-5 py-5 bg-neutral-50 border-b border-neutral-100">
+          <div class="flex justify-between items-center mb-1"><span class="text-xl font-semibold tracking-tight">Painel</span><iconify-icon class="text-neutral-400 text-xl" icon="lucide:sheet"></iconify-icon></div>
+          <span class="text-sm text-neutral-500">Maio 2026</span>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="rounded-2xl bg-black text-white p-4"><p class="text-xs text-neutral-400">Saldo do mês</p><p class="text-2xl font-semibold">R$ 1.380</p></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-neutral-100 p-3"><p class="text-xs text-neutral-500">Renda</p><p class="font-semibold">R$ 4.500</p></div>
+            <div class="rounded-xl border border-neutral-100 p-3"><p class="text-xs text-neutral-500">Gastos</p><p class="font-semibold">R$ 3.120</p></div>
+          </div>
+          <div class="space-y-3 pt-1">
+            <div><div class="flex justify-between text-sm mb-1"><span>🏠 Moradia</span><span class="text-neutral-500">93%</span></div><div class="h-1.5 bg-neutral-100 rounded-full"><div class="h-full w-[93%] bg-amber-400 rounded-full"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span>🛒 Mercado</span><span class="text-neutral-500">87%</span></div><div class="h-1.5 bg-neutral-100 rounded-full"><div class="h-full w-[87%] bg-amber-400 rounded-full"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span>🚗 Transporte</span><span class="text-neutral-500">72%</span></div><div class="h-1.5 bg-neutral-100 rounded-full"><div class="h-full w-[72%] bg-lime-500 rounded-full"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span>🎬 Lazer</span><span class="text-neutral-500">70%</span></div><div class="h-1.5 bg-neutral-100 rounded-full"><div class="h-full w-[70%] bg-lime-500 rounded-full"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Celular da frente: o e-mail -->
+      <div class="relative w-[300px] h-[600px] bg-black rounded-[3.5rem] border-[10px] border-black shadow-2xl z-10 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-20"></div>
+        <div class="w-full h-full bg-black text-white pt-10 px-5 flex flex-col">
+          <div class="flex items-center justify-between mb-5">
+            <div><h3 class="text-lg font-semibold leading-none">Caixa de entrada</h3><span class="text-xs text-neutral-500">Hoje</span></div>
+            <span class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center"><iconify-icon class="text-lg" icon="lucide:mail"></iconify-icon></span>
+          </div>
+          <!-- e-mail de alerta -->
+          <div class="notif bg-white text-black rounded-2xl p-4 mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-[var(--brand)] flex items-center justify-center"><iconify-icon class="text-xs" icon="lucide:wallet"></iconify-icon></span>ControlaBR</span>
+              <span class="text-xs text-neutral-500">agora</span>
+            </div>
+            <p class="font-semibold leading-snug mb-1">⚠️ Mercado chegou em 80% do orçamento</p>
+            <p class="text-sm text-neutral-600 mb-3">Você já gastou R$ 720 de R$ 900. Ainda dá para ajustar.</p>
+            <div class="h-2 bg-neutral-100 rounded-full overflow-hidden"><div class="h-full w-4/5 bg-gradient-to-r from-lime-400 to-amber-400 rounded-full"></div></div>
+          </div>
+          <div class="bg-neutral-900 rounded-xl p-3 flex gap-3 items-center border border-neutral-800 mb-3">
+            <div class="bg-neutral-800 p-2 rounded-lg text-[var(--brand)] flex"><iconify-icon icon="lucide:file-text"></iconify-icon></div>
+            <div class="text-sm text-neutral-300">Seu relatório de abril (PDF)</div>
+          </div>
+          <div class="bg-neutral-900 rounded-xl p-3 flex gap-3 items-center border border-neutral-800">
+            <div class="bg-neutral-800 p-2 rounded-lg text-[var(--brand)] flex"><iconify-icon icon="lucide:calendar-clock"></iconify-icon></div>
+            <div class="text-sm text-neutral-300">Lembrete: atualize seus gastos</div>
+          </div>
+          <div class="mt-auto pb-8 flex gap-3">
+            <span class="flex-1 text-center bg-neutral-800 text-white font-medium py-3 rounded-xl text-sm">Depois</span>
+            <span class="flex-1 text-center bg-[var(--brand)] text-black font-medium py-3 rounded-xl text-sm">Abrir planilha</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NÚMEROS -->
+<section class="max-w-7xl mx-auto px-6 py-12 border-b border-neutral-100">
+  <div class="grid grid-cols-2 md:flex md:justify-between items-center gap-8 md:gap-12">
+    <div class="text-center md:text-left"><p class="text-2xl md:text-3xl font-semibold tracking-tight whitespace-nowrap text-[var(--brand-text)]">R$0</p><p class="text-sm text-neutral-500">De mensalidade</p></div>
+    <div class="w-px h-12 bg-neutral-200 hidden md:block"></div>
+    <div class="text-center md:text-left"><p class="text-2xl md:text-3xl font-semibold tracking-tight whitespace-nowrap ">8 controles</p><p class="text-sm text-neutral-500">Num lugar só</p></div>
+    <div class="w-px h-12 bg-neutral-200 hidden md:block"></div>
+    <div class="text-center md:text-left"><p class="text-2xl md:text-3xl font-semibold tracking-tight whitespace-nowrap ">3 avisos</p><p class="text-sm text-neutral-500">Automáticos</p></div>
+    <div class="w-px h-12 bg-neutral-200 hidden md:block"></div>
+    <div class="text-center md:text-left"><p class="text-2xl md:text-3xl font-semibold tracking-tight whitespace-nowrap ">7 dias</p><p class="text-sm text-neutral-500">De garantia</p></div>
+  </div>
+</section>
+
+<!-- POR DENTRO -->
+<section class="max-w-7xl mx-auto px-6 py-12 bg-neutral-50 rounded-[3rem] mb-24 scroll-mt-20" id="por-dentro">
+  <div class="p-2 md:p-12">
+    <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-4 text-center">Veja por dentro antes de comprar</h2>
+    <p class="text-lg text-neutral-500 text-center mb-10">Você só preenche os campos. Cálculos, gráficos e alertas já estão prontos.</p>
+    <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist">
+      <button class="tabbtn on px-5 py-2.5 rounded-full text-sm font-medium border border-neutral-300 bg-white hover:border-black transition" data-tab="0">📊 Painel</button>
+      <button class="tabbtn px-5 py-2.5 rounded-full text-sm font-medium border border-neutral-300 bg-white hover:border-black transition" data-tab="1">💸 Gastos</button>
+      <button class="tabbtn px-5 py-2.5 rounded-full text-sm font-medium border border-neutral-300 bg-white hover:border-black transition" data-tab="2">📋 Orçamento</button>
+      <button class="tabbtn px-5 py-2.5 rounded-full text-sm font-medium border border-neutral-300 bg-white hover:border-black transition" data-tab="3">🏠 Contas fixas</button>
+    </div>
+    <div class="bg-white rounded-[2rem] border border-neutral-100 shadow-sm p-6 md:p-10 max-w-4xl mx-auto min-h-[360px]">
+      <div class="pane on">
+        <div class="flex justify-between items-baseline mb-6"><p class="text-xl font-semibold">Painel financeiro</p><span class="text-sm text-neutral-500">Maio 2026</span></div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-8">
+          <div class="rounded-2xl border border-neutral-100 p-3 sm:p-4"><p class="text-sm text-neutral-500 mb-1">Renda</p><p class="text-base sm:text-lg md:text-2xl font-semibold whitespace-nowrap">R$ 4.500</p></div>
+          <div class="rounded-2xl border border-neutral-100 p-3 sm:p-4"><p class="text-sm text-neutral-500 mb-1">Gastos</p><p class="text-base sm:text-lg md:text-2xl font-semibold whitespace-nowrap">R$ 3.120</p></div>
+          <div class="rounded-2xl bg-[var(--brand)] p-3 sm:p-4"><p class="text-sm text-neutral-800 mb-1">Saldo</p><p class="text-base sm:text-lg md:text-2xl font-semibold whitespace-nowrap">R$ 1.380</p></div>
+        </div>
+        <div class="space-y-4">
+          <div><div class="flex justify-between mb-1.5"><span>🏠 Moradia</span><span class="text-neutral-500 text-sm">R$1.300 / R$1.400</span></div><div class="h-2 bg-neutral-100 rounded-full"><div class="h-full w-[93%] bg-amber-400 rounded-full"></div></div></div>
+          <div><div class="flex justify-between mb-1.5"><span>🛒 Alimentação</span><span class="text-neutral-500 text-sm">R$780 / R$900</span></div><div class="h-2 bg-neutral-100 rounded-full"><div class="h-full w-[87%] bg-amber-400 rounded-full"></div></div></div>
+          <div><div class="flex justify-between mb-1.5"><span>🚗 Transporte</span><span class="text-neutral-500 text-sm">R$290 / R$400</span></div><div class="h-2 bg-neutral-100 rounded-full"><div class="h-full w-[72%] bg-lime-500 rounded-full"></div></div></div>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="flex justify-between items-baseline mb-6"><p class="text-xl font-semibold">Gastos</p><span class="text-sm text-neutral-500">Maio 2026</span></div>
+        <table class="w-full">
+          <thead><tr class="text-left text-sm text-neutral-500 border-b border-neutral-100"><th class="py-3 font-medium">Data</th><th class="font-medium">Descrição</th><th class="font-medium hidden sm:table-cell">Categoria</th><th class="font-medium text-right">Valor</th></tr></thead>
+          <tbody class="divide-y divide-neutral-50">
+            <tr><td class="py-3 text-neutral-500">15/05</td><td>Supermercado</td><td class="hidden sm:table-cell">🛒 Alimentação</td><td class="text-right">R$ 245,00</td></tr>
+            <tr><td class="py-3 text-neutral-500">14/05</td><td>Uber</td><td class="hidden sm:table-cell">🚗 Transporte</td><td class="text-right">R$ 32,50</td></tr>
+            <tr><td class="py-3 text-neutral-500">12/05</td><td>Academia</td><td class="hidden sm:table-cell">🏋️ Saúde</td><td class="text-right">R$ 89,90</td></tr>
+            <tr><td class="py-3 text-neutral-500">10/05</td><td>Cinema</td><td class="hidden sm:table-cell">🎬 Lazer</td><td class="text-right">R$ 65,00</td></tr>
+            <tr><td class="py-3 text-neutral-500">08/05</td><td>Farmácia</td><td class="hidden sm:table-cell">💊 Saúde</td><td class="text-right">R$ 127,30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pane">
+        <div class="flex justify-between items-baseline mb-6"><p class="text-xl font-semibold">Orçamento por categoria</p><span class="text-sm text-neutral-500">Maio 2026</span></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5"><div class="flex justify-between mb-2"><span>🏠 Moradia</span><span class="text-sm font-semibold text-amber-700">93% ⚠️</span></div><p class="text-2xl font-semibold">R$1.300 <span class="text-neutral-400 text-base">/ R$1.400</span></p></div>
+          <div class="rounded-2xl border border-neutral-100 p-5"><div class="flex justify-between mb-2"><span>🛒 Alimentação</span><span class="text-sm font-semibold text-amber-700">87%</span></div><p class="text-2xl font-semibold">R$780 <span class="text-neutral-400 text-base">/ R$900</span></p></div>
+          <div class="rounded-2xl border border-neutral-100 p-5"><div class="flex justify-between mb-2"><span>🚗 Transporte</span><span class="text-sm font-semibold text-lime-700">72%</span></div><p class="text-2xl font-semibold">R$290 <span class="text-neutral-400 text-base">/ R$400</span></p></div>
+          <div class="rounded-2xl border border-neutral-100 p-5"><div class="flex justify-between mb-2"><span>🏋️ Saúde</span><span class="text-sm font-semibold text-lime-700">54%</span></div><p class="text-2xl font-semibold">R$217 <span class="text-neutral-400 text-base">/ R$400</span></p></div>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="flex justify-between items-baseline mb-6"><p class="text-xl font-semibold">Contas fixas</p><span class="text-sm text-neutral-500">2026</span></div>
+        <table class="w-full">
+          <thead><tr class="text-left text-sm text-neutral-500 border-b border-neutral-100"><th class="py-3 font-medium">Conta</th><th class="font-medium">Valor</th><th class="font-medium hidden sm:table-cell">Pagamento</th><th class="font-medium text-right">Pago?</th></tr></thead>
+          <tbody class="divide-y divide-neutral-50">
+            <tr><td class="py-3">Aluguel</td><td>R$ 1.200,00</td><td class="hidden sm:table-cell text-neutral-500">Pix</td><td class="text-right">✅</td></tr>
+            <tr><td class="py-3">Água</td><td>R$ 100,00</td><td class="hidden sm:table-cell text-neutral-500">Pix</td><td class="text-right">✅</td></tr>
+            <tr><td class="py-3">Internet</td><td>R$ 89,90</td><td class="hidden sm:table-cell text-neutral-500">Débito</td><td class="text-right">✅</td></tr>
+            <tr><td class="py-3">Netflix</td><td>R$ 45,90</td><td class="hidden sm:table-cell text-neutral-500">Crédito</td><td class="text-right">⬜</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="max-w-7xl mx-auto px-6 mb-24 scroll-mt-20" id="como-funciona">
+  <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-12 md:mb-16 text-center">Como funciona</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+    <div class="bg-white rounded-[2rem] p-8 relative overflow-hidden hover:shadow-xl transition-all duration-300 border border-neutral-100">
+      <span class="text-7xl font-semibold text-[var(--brand)] absolute -top-2 right-5">1</span>
+      <span class="w-12 h-12 bg-black rounded-full flex items-center justify-center mb-6 text-white"><iconify-icon class="text-xl" icon="lucide:shopping-bag"></iconify-icon></span>
+      <h3 class="text-xl font-semibold mb-3">Você compra</h3>
+      <p class="text-base text-neutral-500 leading-relaxed">Assim que o pagamento é confirmado, o link da planilha chega no seu e-mail.</p>
+    </div>
+    <div class="bg-white rounded-[2rem] p-8 relative overflow-hidden hover:shadow-xl transition-all duration-300 border border-neutral-100">
+      <span class="text-7xl font-semibold text-[var(--brand)] absolute -top-2 right-5">2</span>
+      <span class="w-12 h-12 bg-black rounded-full flex items-center justify-center mb-6 text-white"><iconify-icon class="text-xl" icon="lucide:copy"></iconify-icon></span>
+      <h3 class="text-xl font-semibold mb-3">Faz sua cópia</h3>
+      <p class="text-base text-neutral-500 leading-relaxed">Um clique e ela é sua. Funciona no celular e no computador.</p>
+    </div>
+    <div class="bg-white rounded-[2rem] p-8 relative overflow-hidden hover:shadow-xl transition-all duration-300 border border-neutral-100">
+      <span class="text-7xl font-semibold text-[var(--brand)] absolute -top-2 right-5">3</span>
+      <span class="w-12 h-12 bg-black rounded-full flex items-center justify-center mb-6 text-white"><iconify-icon class="text-xl" icon="lucide:bell-ring"></iconify-icon></span>
+      <h3 class="text-xl font-semibold mb-3">Ativa os alertas</h3>
+      <p class="text-base text-neutral-500 leading-relaxed">Você ativa as automações uma única vez. Daí em diante, ela te avisa sozinha.</p>
+    </div>
+  </div>
+  <div class="text-center mt-12"><a href="https://pay.hotmart.com/K106020054R?src=lp_como" class="inline-flex bg-black text-white text-lg font-medium px-8 py-4 rounded-full hover:bg-neutral-800 transition-transform hover:scale-105 items-center gap-2">Quero por R$47 <iconify-icon class="text-xl" icon="lucide:arrow-right"></iconify-icon></a></div>
+</section>
+
+<!-- PREÇO -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 mb-24 scroll-mt-20" id="preco">
+  <div class="bg-[var(--brand)] rounded-[2.5rem] p-6 md:p-14 relative overflow-hidden shadow-xl">
+    <div class="relative z-10 text-center mb-8 md:mb-10">
+      <span class="inline-flex items-center gap-2 bg-black text-white text-sm font-medium px-4 py-2 rounded-full mb-6">✅ Pagamento único</span>
+      <h2 class="text-3xl md:text-5xl font-semibold text-black tracking-tight mb-4 leading-[1.15]">Tudo o que você precisa, num lugar só.</h2>
+      <p class="text-neutral-800 text-lg max-w-lg mx-auto">Os 8 controles e os 3 avisos automáticos, juntos. Você não precisa comprar nada separado.</p>
+    </div>
+
+    <div class="relative z-10 bg-white rounded-3xl p-6 md:p-10 max-w-2xl mx-auto shadow-sm">
+      <div class="grid sm:grid-cols-2 gap-6 md:gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">8 controles</p>
+          <ul class="space-y-2 text-[15px]"><li>📊 Painel financeiro</li><li>💰 Controle de renda</li><li>💸 Gestão de gastos</li><li>💳 Controle do cartão</li><li>📋 Orçamento por categoria</li><li>🎯 Controle de metas</li><li>🛡️ Reserva de emergência</li><li>📄 Relatório mensal</li></ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">3 avisos por e-mail</p>
+          <ul class="space-y-2.5 text-[15px]"><li class="flex items-center gap-2.5"><span class="bg-[var(--brand)] rounded-full p-1 flex shrink-0"><iconify-icon class="text-xs" icon="lucide:check"></iconify-icon></span>Alerta quando o gasto chega em 80% e 100%</li><li class="flex items-center gap-2.5"><span class="bg-[var(--brand)] rounded-full p-1 flex shrink-0"><iconify-icon class="text-xs" icon="lucide:check"></iconify-icon></span>Relatório do mês no seu e-mail</li><li class="flex items-center gap-2.5"><span class="bg-[var(--brand)] rounded-full p-1 flex shrink-0"><iconify-icon class="text-xs" icon="lucide:check"></iconify-icon></span>Lembrete mensal para atualizar</li></ul>
+          <p class="text-sm font-semibold uppercase tracking-wider text-neutral-500 mt-6 mb-3">E mais</p>
+          <ul class="space-y-2.5 text-[15px]"><li class="flex items-center gap-2.5"><span class="bg-[var(--brand)] rounded-full p-1 flex shrink-0"><iconify-icon class="text-xs" icon="lucide:check"></iconify-icon></span>Funciona no celular e no computador</li><li class="flex items-center gap-2.5"><span class="bg-[var(--brand)] rounded-full p-1 flex shrink-0"><iconify-icon class="text-xs" icon="lucide:check"></iconify-icon></span>Suporte por e-mail e Instagram</li></ul>
+        </div>
+      </div>
+
+      <div class="border-t border-neutral-100 pt-8 text-center">
+        <p class="text-neutral-600">Tudo isso por</p>
+        <p class="text-6xl md:text-7xl font-semibold tracking-tight my-1">R$47</p>
+        <p class="text-neutral-600 mb-6">uma vez só · sem mensalidade · sem assinatura anual</p>
+        <a href="https://pay.hotmart.com/K106020054R?src=lp_preco" class="w-full bg-black text-white text-lg font-medium px-6 md:px-8 py-4 rounded-full hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 text-center">
+          Quero a minha planilha <iconify-icon class="text-xl" icon="lucide:arrow-right"></iconify-icon>
+        </a>
+        <p class="text-sm text-neutral-500 mt-3">Pix, cartão, boleto ou PayPal · Acesso imediato por e-mail</p>
+      </div>
+
+      <div class="mt-6 flex items-start gap-3 bg-neutral-50 rounded-2xl p-4">
+        <span class="text-2xl">🛡️</span>
+        <p class="text-sm text-neutral-600 leading-relaxed"><strong class="text-black">Garantia de 7 dias.</strong> Se não for pra você, peça o reembolso e a Hotmart devolve 100% do valor.</p>
+      </div>
+      <p class="text-sm text-neutral-500 text-center mt-4 flex items-center justify-center gap-1.5"><iconify-icon icon="lucide:lock"></iconify-icon> Pagamento seguro via Hotmart</p>
+    </div>
+    <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-white/25 rounded-full blur-2xl"></div>
+    <div class="absolute top-10 -right-20 w-64 h-64 bg-white/25 rounded-full blur-2xl"></div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="max-w-4xl mx-auto px-6 mb-24 scroll-mt-20" id="duvidas">
+  <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-8 text-center">Dúvidas frequentes</h2>
+  <div class="space-y-4">
+    <details class="group bg-neutral-50 p-6 rounded-2xl cursor-pointer">
+      <summary class="flex justify-between items-center gap-4 font-semibold text-lg list-none"><span>Funciona no Excel?</span><iconify-icon class="text-xl transition group-open:rotate-180 shrink-0" icon="lucide:chevron-down"></iconify-icon></summary>
+      <p class="text-neutral-600 mt-4 leading-relaxed">Não. Ela funciona no Google Sheets, que é gratuito. Você só precisa de uma conta Google.</p>
+    </details>
+    <details class="group bg-neutral-50 p-6 rounded-2xl cursor-pointer">
+      <summary class="flex justify-between items-center gap-4 font-semibold text-lg list-none"><span>Meus dados financeiros ficam expostos?</span><iconify-icon class="text-xl transition group-open:rotate-180 shrink-0" icon="lucide:chevron-down"></iconify-icon></summary>
+      <p class="text-neutral-600 mt-4 leading-relaxed">Não. Só você tem acesso aos seus dados. Você não conecta conta de banco nem passa senha para ninguém.</p>
+    </details>
+    <details class="group bg-neutral-50 p-6 rounded-2xl cursor-pointer">
+      <summary class="flex justify-between items-center gap-4 font-semibold text-lg list-none"><span>Funciona no celular?</span><iconify-icon class="text-xl transition group-open:rotate-180 shrink-0" icon="lucide:chevron-down"></iconify-icon></summary>
+      <p class="text-neutral-600 mt-4 leading-relaxed">Sim. O Google Sheets tem aplicativo gratuito para Android e iPhone. Você anota gastos, vê o painel e recebe os avisos no celular.</p>
+    </details>
+    <details class="group bg-neutral-50 p-6 rounded-2xl cursor-pointer">
+      <summary class="flex justify-between items-center gap-4 font-semibold text-lg list-none"><span>É pagamento único?</span><iconify-icon class="text-xl transition group-open:rotate-180 shrink-0" icon="lucide:chevron-down"></iconify-icon></summary>
+      <p class="text-neutral-600 mt-4 leading-relaxed">Sim. São R$47 uma única vez. Sem assinatura e sem cobrança todo mês.</p>
+    </details>
+    <details class="group bg-neutral-50 p-6 rounded-2xl cursor-pointer">
+      <summary class="flex justify-between items-center gap-4 font-semibold text-lg list-none"><span>Como recebo depois da compra?</span><iconify-icon class="text-xl transition group-open:rotate-180 shrink-0" icon="lucide:chevron-down"></iconify-icon></summary>
+      <p class="text-neutral-600 mt-4 leading-relaxed">Na hora. Assim que o pagamento é confirmado, o link chega no seu e-mail. Você abre, faz a sua cópia e ativa os avisos uma única vez.</p>
+    </details>
+    <details class="group bg-neutral-50 p-6 rounded-2xl cursor-pointer">
+      <summary class="flex justify-between items-center gap-4 font-semibold text-lg list-none"><span>Preciso saber mexer em planilha?</span><iconify-icon class="text-xl transition group-open:rotate-180 shrink-0" icon="lucide:chevron-down"></iconify-icon></summary>
+      <p class="text-neutral-600 mt-4 leading-relaxed">Não. Ela foi feita para quem nunca usou planilha. Você só preenche os campos; os cálculos, gráficos e avisos já estão prontos.</p>
+    </details>
+    <details class="group bg-neutral-50 p-6 rounded-2xl cursor-pointer">
+      <summary class="flex justify-between items-center gap-4 font-semibold text-lg list-none"><span>Tem suporte?</span><iconify-icon class="text-xl transition group-open:rotate-180 shrink-0" icon="lucide:chevron-down"></iconify-icon></summary>
+      <p class="text-neutral-600 mt-4 leading-relaxed">Sim. Fale com a gente pelo e-mail controlabrcontato@gmail.com ou pelo Instagram @planilhacontrolabr.</p>
+    </details>
+  </div>
+  <div class="text-center mt-12">
+    <a class="inline-flex bg-black text-white text-lg font-medium px-8 py-4 rounded-full hover:bg-neutral-800 transition-transform hover:scale-105 items-center gap-2" href="https://pay.hotmart.com/K106020054R?src=lp_faq">Quero a minha por R$47 <iconify-icon class="text-xl" icon="lucide:arrow-right"></iconify-icon></a>
+    <p class="text-neutral-500 mt-3">Pix, cartão ou boleto · Acesso imediato · Garantia de 7 dias</p>
+  </div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="bg-black text-white pt-16 md:pt-20 pb-10 rounded-t-[3rem] mt-10">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-neutral-800 pb-14">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-7 h-7 rounded-full bg-[var(--brand)] flex items-center justify-center"><iconify-icon class="text-black text-sm" icon="lucide:wallet"></iconify-icon></span>
+          <span class="text-lg font-semibold">ControlaBR</span>
+        </div>
+        <p class="text-neutral-400">Saiba quanto ainda pode gastar no mês. Pagamento único.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-5">Página</h4>
+        <ul class="space-y-3 text-neutral-400">
+          <li><a class="hover:text-white transition-colors" href="#como-funciona">Como funciona</a></li>
+          <li><a class="hover:text-white transition-colors" href="#preco">Preço</a></li>
+          <li><a class="hover:text-white transition-colors" href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-5">Contato</h4>
+        <ul class="space-y-3 text-neutral-400">
+          <li><a class="hover:text-white transition-colors flex items-center gap-2 break-all" href="mailto:controlabrcontato@gmail.com"><iconify-icon icon="lucide:mail"></iconify-icon> controlabrcontato@gmail.com</a></li>
+          <li><a class="hover:text-white transition-colors flex items-center gap-2" href="https://instagram.com/planilhacontrolabr"><iconify-icon icon="lucide:instagram"></iconify-icon> @planilhacontrolabr</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pt-8 text-neutral-500 text-sm">© 2026 ControlaBR. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.tabbtn')), panes=[].slice.call(document.querySelectorAll('.pane')), i=0, t;
+  function show(n){ i=n; btns.forEach(function(b,k){b.classList.toggle('on',k===n)}); panes.forEach(function(p,k){p.classList.toggle('on',k===n)}); }
+  btns.forEach(function(b,k){ b.addEventListener('click',function(){ clearInterval(t); show(k); }) });
+  t=setInterval(function(){ show((i+1)%panes.length) },5000);
+})();
+</script>
+</body>
+</html>
